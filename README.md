@@ -1,108 +1,38 @@
-# Gestionale Negozio Computer (Java Swing)
+# Gestionale per un negozio di computer
 
-Applicazione desktop sviluppata in Java Swing per simulare la gestione di un negozio di computer.
+Applicazione desktop in Java Swing, scritta per un esame universitario. È la prima versione di [Gestisco.IO](https://github.com/AimDefix03/gestisco-io), il gestionale web che ne ha preso il posto.
 
-Il progetto nasce in ambito universitario e implementa un gestionale con utenti, ruoli, catalogo prodotti, carrello, acquisto simulato, servizi extra sui prodotti e persistenza locale tramite serializzazione su file.
+![La lista dei prodotti](https://giovanni-de-filippo.vercel.app/img/desktop/08-lista-prodotti.webp)
 
-## Funzionalità principali
+Un video e le altre schermate sono nella [pagina del progetto](https://giovanni-de-filippo.vercel.app/progetti/gestionale-desktop).
 
-- Sistema di login e registrazione utenti
-- Gestione ruoli Admin e Cliente
-- Inserimento e visualizzazione prodotti
-- Gestione carrello
-- Simulazione acquisto
-- Servizi extra applicabili ai prodotti
-- Interfaccia grafica desktop con Java Swing
+## Cosa fa
 
-## Obiettivi tecnici
+- Accesso e registrazione, con ruoli Admin e Cliente
+- Inserimento e lista dei prodotti
+- Carrello e acquisto simulato in contanti, con carta o bancomat
+- Servizi extra sui prodotti: assemblaggio, garanzia estesa e manutenzione
 
-- Separare interfaccia Swing e logica applicativa dove possibile.
-- Applicare pattern progettuali in modo riconoscibile e coerente.
-- Gestire prodotti hardware/software tramite Factory.
-- Gestire metodi di pagamento intercambiabili tramite Strategy.
-- Incapsulare l'aggiunta al carrello tramite Command.
-- Estendere i prodotti con servizi extra tramite Decorator.
+## Pattern usati
 
-## Tecnologie utilizzate
-
-- Java
-- Java Swing
-- Maven
-- JUnit 5
-- Programmazione orientata agli oggetti
-
-## Pattern utilizzati
-
-| Pattern | Package | Responsabilità |
-| --- | --- | --- |
-| Factory | `factory` | Creazione di prodotti hardware/software e selezione della factory corretta. |
-| Strategy | `strategy` | Selezione del metodo di pagamento senza accoppiare il carrello alle classi concrete. |
-| Command | `command` | Incapsulamento dell'azione di aggiunta al carrello. |
-| Decorator | `decorator` | Aggiunta di servizi extra ai prodotti senza modificare la classe base. |
-
-## Struttura principale
-
-```text
-src/
-├── main/java
-│   ├── command      # comandi applicativi
-│   ├── decorator    # servizi extra applicati ai prodotti
-│   ├── factory      # creazione dei prodotti
-│   ├── main         # avvio applicazione e GUI login
-│   ├── model        # entità di dominio
-│   ├── service      # logica applicativa e persistenza
-│   ├── strategy     # strategie di pagamento
-│   ├── ui           # azioni e schermate Swing
-│   └── utils        # utility di serializzazione
-└── test/java        # test automatici JUnit
-```
-
-## Requisiti
-
-- Java 17 o superiore
-- Maven 3.8+
-
-## Compilazione e test
-
-Compilazione:
-
-```bash
-mvn compile
-```
-
-Test automatici:
-
-```bash
-mvn test
-```
-
-Generazione del jar:
-
-```bash
-mvn package
-```
+| Pattern | Dove | A cosa serve |
+|---|---|---|
+| Factory | `factory` | Creare prodotti hardware e software |
+| Strategy | `strategy` | Cambiare metodo di pagamento senza toccare il carrello |
+| Command | `command` | Aggiungere un prodotto al carrello |
+| Decorator | `decorator` | Aggiungere servizi extra senza modificare il prodotto |
 
 ## Avvio
 
-Con jar generato da Maven:
+Servono Java 17 e Maven.
 
 ```bash
+mvn package
 java -jar target/gestionale-negozio-computer-1.0.0.jar
 ```
 
-Da IntelliJ IDEA è possibile avviare direttamente la classe `main.Main`.
+I test si lanciano con `mvn test`.
 
-## Note
+## Limiti
 
-I file `.dat` sono usati per simulare la persistenza locale di utenti, ruoli e prodotti. Non sono pensati per rappresentare una soluzione di sicurezza reale o un database di produzione.
-
-## Possibili evoluzioni
-
-- Estendere i test automatici ai servizi applicativi e ai flussi Swing principali.
-- Separare ulteriormente UI Swing e logica applicativa.
-- Sostituire la persistenza su file con database o repository dedicato.
-- Migliorare la gestione delle credenziali utente.
-
-## Autore
-
-Giovanni De Filippo
+I dati sono salvati in file `.dat` sul computer, password comprese e in chiaro. Va bene per un esame, non per un negozio vero. Gestisco.IO usa PostgreSQL.
